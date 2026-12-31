@@ -447,6 +447,9 @@
            ★ 唯一需要修改的設定：貼上第二步部署的 Apps Script 網址（結尾是 /exec）
            ========================================================= */
         const API_URL = 'https://script.google.com/macros/s/AKfycbwu0ORLM--AcDcuiZWDiQhkeNYERLdergjmMJArl2zp58ee98GJV__d_x7fR4wnygjzkw/exec';
+        // 首頁封面背景照片：可貼網路圖片網址，或填上傳到 GitHub 同資料夾的檔名（例如 'cover.jpg'）
+        // 留空 '' 則顯示原本的深藍雪山背景
+        const COVER_IMAGE_URL = 'cover.jpg';
 
         /* =========================================================
            1. 全域狀態與資料初始化
@@ -1268,21 +1271,30 @@
         function renderSlide1Cover() {
             return `
                 <div class="slide-enter w-full h-full bg-gradient-to-br from-nepalBlue via-[#0A2558] to-slate-900 rounded-3xl shadow-2xl p-8 sm:p-14 flex flex-col justify-between relative overflow-hidden text-white">
+                    <!-- 備援背景雪山剪影 SVG（無照片或載入失敗時顯示） -->
                     <svg viewBox="0 0 1200 400" class="absolute bottom-0 left-0 w-full opacity-20 pointer-events-none">
                         <polygon points="0,400 220,160 440,400" fill="#F8FAFC"/>
                         <polygon points="280,400 580,60 880,400" fill="#FFFFFF"/>
                         <polygon points="680,400 960,140 1200,400" fill="#E2E8F0"/>
                     </svg>
+
+                    ${COVER_IMAGE_URL ? `
+                        <img src="${COVER_IMAGE_URL}" alt="尼泊爾首頁封面照片"
+                             class="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none"
+                             onerror="if(this.nextElementSibling) this.nextElementSibling.remove(); this.remove();">
+                        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-900/55 to-slate-900/20 z-0 pointer-events-none"></div>
+                    ` : ''}
+
                     <div class="flex items-center justify-between relative z-10">
-                        <span class="bg-white/15 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-sm font-bold tracking-wider text-amber-300">
+                        <span class="bg-white/15 backdrop-blur-md border border-white/25 px-4 py-1.5 rounded-full text-sm font-bold tracking-wider text-amber-300 shadow">
                             <i class="fa-solid fa-compass mr-1.5"></i> 10 DAYS IN NEPAL
                         </span>
                         ${getNepalFlagSVG('w-12 h-14 sm:w-16 sm:h-20')}
                     </div>
                     <div class="relative z-10 my-auto">
-                        <h1 class="text-4xl sm:text-6xl md:text-7xl font-black leading-tight tracking-tight mb-4">尼泊爾十天大冒險</h1>
-                        <p class="text-xl sm:text-3xl font-bold text-amber-300 mb-6">從世界屋脊到街頭日常</p>
-                        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        <h1 class="text-4xl sm:text-6xl md:text-7xl font-black leading-tight tracking-tight mb-4 drop-shadow-lg">尼泊爾十天大冒險</h1>
+                        <p class="text-xl sm:text-3xl font-bold text-amber-300 mb-6 drop-shadow">從世界屋脊到街頭日常</p>
+                        <p class="text-slate-100 text-base sm:text-lg max-w-2xl leading-relaxed drop-shadow">
                             準備好一起飛往喜馬拉雅山腳下了嗎？前半段先帶大家解鎖尼泊爾的超狂冷知識，後半段再由夥伴揭曉我們十天遇到的真實奇遇！
                         </p>
                     </div>
@@ -1291,7 +1303,7 @@
                             <span>開始旅程</span>
                             <i class="fa-solid fa-plane-departure"></i>
                         </button>
-                        <span class="text-xs sm:text-sm text-slate-400 hidden sm:inline">提示：可使用鍵盤 ← → 或空白鍵翻頁</span>
+                        <span class="text-xs sm:text-sm text-slate-200 drop-shadow hidden sm:inline">提示：可使用鍵盤 ← → 或空白鍵翻頁</span>
                     </div>
                 </div>
             `;
